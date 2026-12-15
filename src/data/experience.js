@@ -6,7 +6,7 @@ export const experience = [
     title: 'Desenvolvedor Full Stack Júnior',
     place: 'Egen Tech',
     bullets: [
-      'Desenvolvimento de sistemas para o setor público com Spring Boot e Angular.',
+      'Desenvolvimento de sistemas com Spring Boot e Angular.',
       'Implementação de APIs REST e telas integradas ao back-end.', // REVISAR
       'Participação em code reviews e no trabalho em equipe com metodologias ágeis.', // REVISAR
     ],

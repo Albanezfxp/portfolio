@@ -1,3 +1,6 @@
+// Tecnologias destacadas na seção Habilidades
+export const mainSkills = ['Java', 'Spring Boot', 'NestJS', 'TypeScript', 'React', 'Angular', 'PostgreSQL', 'Docker']
+
 export const skills = [
   {
     group: 'BACK-END',

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import styles from './ProjectCard.module.css'
+import { useCardVideo } from './useCardVideo'
 
-// "PDV System" -> "PS"
 const initials = (title) =>
   title
     .split(/\s+/)
@@ -10,57 +10,79 @@ const initials = (title) =>
     .slice(0, 2)
     .toUpperCase()
 
-export default function ProjectCard({ project, index }) {
-  const { title, description, stack, url, cover, gradient } = project
+export default function ProjectCard({ project }) {
+  const { title, description, stack, url, cover, video } = project
   const [failed, setFailed] = useState(!cover)
-  const colors = { '--from': gradient[0], '--to': gradient[1] }
+  const { source, compact, media, playing, play, stop, videoProps } = useCardVideo(video)
+  const image = (compact && source?.poster) || cover
 
   return (
-    <article className={styles.card} data-card>
-      <div className={styles.media} style={colors} data-media>
-        <div className={styles.zoom} data-zoom>
-          {failed ? (
-            <div className={styles.placeholder} aria-hidden="true">
-              <span className={styles.initials}>{initials(title)}</span>
-            </div>
-          ) : (
-            <img
-              className={styles.cover}
-              src={cover}
-              alt={`Capa do projeto ${title}`}
-              loading="lazy"
-              decoding="async"
-              onError={() => setFailed(true)}
+    <div
+      className={styles.card}
+      data-fade
+      data-link={url ? '' : undefined}
+      onPointerEnter={(event) => event.pointerType === 'mouse' && play()}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && stop()}
+    >
+      <div className={styles.media} ref={media} data-tall={compact && source ? '' : undefined}>
+        {failed ? (
+          <div className={styles.placeholder} aria-hidden="true">
+            <span className={styles.initials}>{initials(title)}</span>
+          </div>
+        ) : (
+          <img
+            className={styles.cover}
+            src={image}
+            alt={`Capa do projeto ${title}`}
+            loading="lazy"
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        )}
+
+        {source && (
+          <>
+            <video
+              {...videoProps}
+              key={source.src}
+              className={styles.video}
+              data-playing={playing ? '' : undefined}
+              src={source.src}
+              preload="none"
+              muted
+              playsInline
+              aria-hidden="true"
             />
-          )}
-        </div>
-        <div className={styles.overlay} aria-hidden="true" />
-        {!url && <span className={styles.badge}>Em andamento</span>}
+            <button
+              type="button"
+              className={styles.playButton}
+              onClick={playing ? stop : play}
+              aria-label={`${playing ? 'Pausar' : 'Ver'} vídeo do projeto ${title}`}
+            >
+              {playing ? '❚❚' : '▶'}
+            </button>
+          </>
+        )}
       </div>
 
       <div className={styles.info}>
-        <p className={styles.eyebrow}>{String(index + 1).padStart(2, '0')}</p>
-        <h3 className={styles.title}>{title}</h3>
+        <div className={styles.titleRow}>
+          <h3 className={styles.title}>
+            {url ? (
+              <a className={styles.link} href={url} target="_blank" rel="noopener noreferrer">
+                {title}
+              </a>
+            ) : (
+              title
+            )}
+          </h3>
+          <span className={styles.status} data-online={url ? '' : undefined}>
+            {url ? 'ONLINE' : 'EM OBRA'}
+          </span>
+        </div>
         <p className={styles.description}>{description}</p>
-        <ul className={styles.stack}>
-          {stack.map((tag) => (
-            <li key={tag} className={styles.tag}>
-              {tag}
-            </li>
-          ))}
-        </ul>
-        {url && (
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.button}
-            aria-label={`Ver site de ${title} (abre em nova aba)`}
-          >
-            Ver site ↗
-          </a>
-        )}
+        <p className={styles.stack}>{stack.join(' · ')}</p>
       </div>
-    </article>
+    </div>
   )
 }

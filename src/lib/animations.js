@@ -1,49 +1,26 @@
-import { gsap, SplitText } from './gsap'
+import { gsap, ScrollTrigger, useGSAP, MEDIA } from './gsap'
 
-// Revela um título linha por linha por máscara (mesmo efeito do "Portfólio").
-export function revealLines(target, scrollTrigger) {
-  return SplitText.create(target, {
-    type: 'lines',
-    mask: 'lines',
-    linesClass: 'reveal-line',
-    autoSplit: true,
-    onSplit: (self) =>
-      gsap.from(self.lines, {
-        yPercent: 105,
-        duration: 1,
-        stagger: 0.12,
-        ease: 'power4.out',
-        scrollTrigger: { trigger: target, start: 'top 85%', once: true, ...scrollTrigger },
-      }),
-  })
-}
+// Movimento do site: apenas fade suave com um leve deslocamento.
+export const FADE = { duration: 0.9, ease: 'power2.out' }
 
-// Tilt que acompanha o cursor; retorna a função de cleanup.
-export function cursorTilt(el, { max = 4, onEnter, onLeave } = {}) {
-  gsap.set(el, { transformPerspective: 1200 })
-  const rotX = gsap.quickTo(el, 'rotationX', { duration: 0.6, ease: 'power3' })
-  const rotY = gsap.quickTo(el, 'rotationY', { duration: 0.6, ease: 'power3' })
-
-  const move = (e) => {
-    const rect = el.getBoundingClientRect()
-    const nx = (e.clientX - rect.left) / rect.width - 0.5
-    const ny = (e.clientY - rect.top) / rect.height - 0.5
-    rotY(nx * max * 2)
-    rotX(-ny * max * 2)
-  }
-  const enter = () => onEnter?.()
-  const leave = () => {
-    rotX(0)
-    rotY(0)
-    onLeave?.()
-  }
-
-  el.addEventListener('pointermove', move)
-  el.addEventListener('pointerenter', enter)
-  el.addEventListener('pointerleave', leave)
-  return () => {
-    el.removeEventListener('pointermove', move)
-    el.removeEventListener('pointerenter', enter)
-    el.removeEventListener('pointerleave', leave)
-  }
+/** Revela, uma única vez, cada `[data-fade]` dentro de `root` quando entra na tela. */
+export function useFadeIn(root) {
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(MEDIA.motion, () => {
+        const items = root.current.querySelectorAll('[data-fade]')
+        // opacity (e não autoAlpha) para os links continuarem acessíveis pelo teclado
+        gsap.set(items, { opacity: 0, y: 12 })
+        ScrollTrigger.batch(items, {
+          // clamp: o que está no fim da página também dispara
+          start: 'clamp(top 90%)',
+          once: true,
+          onEnter: (batch) =>
+            gsap.to(batch, { ...FADE, opacity: 1, y: 0, stagger: 0.07, clearProps: 'transform,opacity' }),
+        })
+      })
+    },
+    { scope: root },
+  )
 }

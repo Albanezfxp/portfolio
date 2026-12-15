@@ -1,81 +1,60 @@
-import { useRef, useState } from 'react'
-import { gsap, useGSAP, MEDIA } from '../../lib/gsap'
-import { certifications, certificationIssuers } from '../../data/certifications'
+import { useEffect, useRef, useState } from 'react'
+import { gsap, ScrollTrigger } from '../../lib/gsap'
+import { useFadeIn, FADE } from '../../lib/animations'
+import { certifications } from '../../data/certifications'
 import styles from './Certifications.module.css'
+
+const LIMIT = 6
 
 export default function Certifications() {
   const root = useRef(null)
-  const [issuer, setIssuer] = useState('Todos')
+  const [expanded, setExpanded] = useState(false)
 
-  const visible = certifications.filter((c) => issuer === 'Todos' || c.issuer === issuer)
+  const visible = expanded ? certifications : certifications.slice(0, LIMIT)
+  const rest = certifications.length - LIMIT
 
-  useGSAP(
-    () => {
-      const q = gsap.utils.selector(root)
-      const mm = gsap.matchMedia()
+  useEffect(() => {
+    ScrollTrigger.refresh()
+  }, [visible.length])
 
-      // Cada linha: borda desenha, depois as células aparecem
-      mm.add(MEDIA.motion, () => {
-        q('[data-row]').forEach((row) => {
-          gsap
-            .timeline({ scrollTrigger: { trigger: row, start: 'top 92%', once: true } })
-            .from(row.querySelectorAll('[data-line]'), { scaleX: 0, duration: 0.8, ease: 'power3.inOut' })
-            .from(
-              row.querySelectorAll('[data-cell]'),
-              { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08, ease: 'power3.out' },
-              '-=0.4',
-            )
-        })
-      })
-    },
-    { scope: root },
-  )
+  const toggle = () => {
+    if (expanded) root.current.scrollIntoView()
+    setExpanded(!expanded)
+  }
+
+  useFadeIn(root)
+
+  // Ao expandir, as novas certificações entram em cascata.
+  useEffect(() => {
+    if (!expanded) return
+    const added = Array.from(root.current.querySelectorAll('[data-fade]:not(header)')).slice(LIMIT)
+    gsap.from(added, { ...FADE, opacity: 0, y: 12, stagger: 0.05 })
+  }, [expanded])
 
   return (
-    <section id="certificacoes" ref={root} className={styles.section}>
-      <h2 className={styles.label}>Certificações</h2>
+    <section id="certs" ref={root} className={styles.section}>
+      <header className={styles.head} data-fade>
+        <h2 className={styles.heading}>
+          Certificações{' '}
+          <span className={styles.count}>({certifications.length})</span>
+        </h2>
+        <span className={styles.sub}>Udemy · OneBitCode · GitHub</span>
+      </header>
 
-      <div className={styles.filters} role="group" aria-label="Filtrar por emissor">
-        {certificationIssuers.map((name) => (
-          <button
-            key={name}
-            type="button"
-            className={`${styles.filter} ${issuer === name ? styles.active : ''}`}
-            aria-pressed={issuer === name}
-            onClick={() => setIssuer(name)}
-          >
-            {name}
-          </button>
+      <div className={styles.grid}>
+        {visible.map((c) => (
+          <div key={c.title} className={styles.card} data-fade>
+            <h3 className={styles.title}>{c.title}</h3>
+            <span className={styles.date}>{c.date}</span>
+          </div>
         ))}
       </div>
 
-      <ol className={styles.list}>
-        {visible.map((c, i) => (
-          <li key={c.title} className={styles.row} data-row>
-            <span className={`${styles.line} ${styles.lineTop}`} data-line />
-            <div className={styles.content}>
-              <span className={styles.date} data-cell>
-                {c.date}
-                {c.hours ? ` · ${c.hours}` : ''}
-              </span>
-              <h3 className={styles.title} data-cell>
-                {c.title}
-              </h3>
-              <span className={styles.issuer} data-cell>
-                {c.issuer}
-              </span>
-              <span className={styles.action} data-cell>
-                {c.url && (
-                  <a href={c.url} target="_blank" rel="noopener noreferrer" className={styles.link}>
-                    Ver certificado ↗
-                  </a>
-                )}
-              </span>
-            </div>
-            {i === visible.length - 1 && <span className={`${styles.line} ${styles.lineBottom}`} data-line />}
-          </li>
-        ))}
-      </ol>
+      {rest > 0 && (
+        <button type="button" className={styles.more} aria-expanded={expanded} onClick={toggle}>
+          {expanded ? 'Mostrar menos ←' : `+ ${rest} outras certificações →`}
+        </button>
+      )}
     </section>
   )
 }

@@ -5,29 +5,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+  height: 64px;
   padding-inline: var(--gutter);
-}
-
-.logo {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  background: var(--color-text);
-  color: var(--color-bg);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 16px;
-}
-
-.name {
-  color: var(--color-muted);
-  font-size: 14px;
-  line-height: 18px;
+  border-bottom: 1px solid rgb(37 52 66 / 0.6);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
 }
 
 .links {
@@ -36,11 +19,14 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   white-space: nowrap;
   color: var(--color-text);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 18px;
+  text-transform: uppercase;
   transition: color 0.3s var(--ease-out);
 }
 
@@ -48,29 +34,34 @@
   color: var(--color-accent);
 }
 
-@media (max-width: 767px) {
-  .name {
-    display: none;
-  }
+.meta {
+  flex-shrink: 0;
+  color: #8da3b8;
+  white-space: nowrap;
+}
 
-  .links {
-    gap: 18px;
+@media (max-width: 1023px) {
+  .meta {
+    display: none;
   }
 }
 
-/* Com 5 links o logo não cabe: o menu ocupa a largura toda e a fonte acompanha o viewport */
-@media (max-width: 480px) {
-  .logo {
-    display: none;
+/* no celular o menu rola na horizontal, com as bordas esmaecidas */
+@media (max-width: 767px) {
+  .nav {
+    padding-inline: 4px;
+  }
+
+  .scroller {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
   }
 
   .links {
-    flex: 1;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .link {
-    font-size: clamp(10.5px, 3.3vw, 14px);
+    width: max-content;
+    gap: 16px;
+    padding-inline: 16px;
   }
 }

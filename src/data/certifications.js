@@ -15,5 +15,3 @@ export const certifications = [
   { title: 'TypeScript', issuer: 'OneBitCode', date: '2024', url: '' },
   { title: 'JavaScript', issuer: 'OneBitCode', date: '06/2024', url: '' },
 ]
-
-export const certificationIssuers = ['Todos', 'OneBitCode', 'Udemy', 'GitHub']
