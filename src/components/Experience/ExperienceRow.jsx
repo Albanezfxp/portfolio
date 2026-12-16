@@ -13,7 +13,7 @@ export default function ExperienceRow({ item }) {
         </div>
         <ul className={styles.bullets}>
           {item.bullets.map((b) => (
-            <li key={b}>— {b}</li>
+            <li key={b}>{b}</li>
           ))}
         </ul>
         {item.tags?.length > 0 && (

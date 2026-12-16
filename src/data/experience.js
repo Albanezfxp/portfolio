@@ -2,7 +2,7 @@
 // Linhas marcadas com `// REVISAR` são textos genéricos que o dono deve confirmar/ajustar.
 export const experience = [
   {
-    period: '09/2026 — Atual',
+    period: '09/2026 · Atual',
     title: 'Desenvolvedor Full Stack Júnior',
     place: 'Egen Tech',
     bullets: [
@@ -13,7 +13,7 @@ export const experience = [
     tags: ['Spring Boot', 'Angular', 'Java', 'TypeScript'], // REVISAR
   },
   {
-    period: '2024 — Atual',
+    period: '2024 · Atual',
     title: 'Desenvolvedor Full Stack',
     place: 'Freelancer',
     bullets: [
@@ -28,5 +28,5 @@ export const experience = [
 
 // Formação acadêmica: bloco discreto abaixo da experiência.
 export const education = [
-  { period: '2023 — 2026', title: 'Sistemas para Internet', place: 'UNIESP' },
+  { period: '2023 · 2026', title: 'Sistemas para Internet', place: 'UNIESP' },
 ]

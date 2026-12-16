@@ -16,7 +16,7 @@ export default function About() {
         <h2 className={styles.heading}>
           Sobre
         </h2>
-        <span className={styles.sub}>Gabriel Albanez — Full Stack</span>
+        <span className={styles.sub}>Gabriel Albanez · Full Stack</span>
       </header>
       <div className={styles.row}>
         <p className={styles.headline} data-fade>

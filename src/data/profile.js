@@ -20,7 +20,7 @@ export const navLinks = [
 
 // Hero: tagline e estatísticas (direção "Arctic OS")
 export const heroTagline =
-  'Desenvolvedor full stack. APIs, painéis e produtos web sob medida — do modelo de dados ao deploy.'
+  'Desenvolvedor full stack. APIs, painéis e produtos web sob medida, do modelo de dados ao deploy.'
 export const heroStats = ['3 anos de prática', '12 certificações', '4 projetos entregues']
 export const heroFooter = ['Do banco à interface', 'Da API ao deploy']
 

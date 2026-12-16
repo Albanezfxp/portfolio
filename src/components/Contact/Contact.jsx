@@ -39,7 +39,7 @@ export default function Contact() {
 
       <footer className={styles.bottom} data-fade>
         <span>
-          {profile.name.toUpperCase()} — {profile.role.toUpperCase()}
+          {profile.name.toUpperCase()} · {profile.role.toUpperCase()}
         </span>
         <span>
           {profile.locationShort.toUpperCase()} · {profile.year}

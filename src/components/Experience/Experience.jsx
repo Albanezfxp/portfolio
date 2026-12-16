@@ -15,7 +15,7 @@ export default function Experience() {
         <h2 className={styles.heading}>
           Experiência
         </h2>
-        <span className={styles.sub}>2024 — Atual</span>
+        <span className={styles.sub}>2024 · Atual</span>
       </header>
       <ol className={styles.list}>
         {experience.map((item) => (
