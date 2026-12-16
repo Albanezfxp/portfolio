@@ -14,17 +14,17 @@ export default function ProjectCard({ project }) {
   const { title, description, stack, url, cover, video } = project
   const [failed, setFailed] = useState(!cover)
   const { source, compact, media, playing, play, stop, videoProps } = useCardVideo(video)
-  const image = (compact && source?.poster) || cover
 
   return (
     <div
       className={styles.card}
       data-fade
       data-link={url ? '' : undefined}
-      onPointerEnter={(event) => event.pointerType === 'mouse' && play()}
-      onPointerLeave={(event) => event.pointerType === 'mouse' && stop()}
+      // no layout mobile o vídeo só toca pelo botão de play, mesmo com mouse
+      onPointerEnter={(event) => !compact && event.pointerType === 'mouse' && play()}
+      onPointerLeave={(event) => !compact && event.pointerType === 'mouse' && stop()}
     >
-      <div className={styles.media} ref={media} data-tall={compact && source ? '' : undefined}>
+      <div className={styles.media} ref={media} data-tall={compact && source && playing ? '' : undefined}>
         {failed ? (
           <div className={styles.placeholder} aria-hidden="true">
             <span className={styles.initials}>{initials(title)}</span>
@@ -32,7 +32,7 @@ export default function ProjectCard({ project }) {
         ) : (
           <img
             className={styles.cover}
-            src={image}
+            src={cover}
             alt={`Capa do projeto ${title}`}
             loading="lazy"
             decoding="async"

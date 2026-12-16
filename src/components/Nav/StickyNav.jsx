@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { navLinks, profile } from '../../data/profile'
 import Logo from '../Logo/Logo'
+import MenuButton from './MenuButton'
 import styles from './StickyNav.module.css'
 
 // Ordem da página: stack -> sobre -> exp -> projetos -> certs -> contato
@@ -17,16 +18,10 @@ const SECTIONS = {
 export default function StickyNav() {
   const [visible, setVisible] = useState(false)
   const [current, setCurrent] = useState('')
-  const scroller = useRef(null)
-
-  // no celular o menu rola na horizontal: mantém a seção atual à vista
-  useEffect(() => {
-    const nav = scroller.current
-    const active = nav?.querySelector('[aria-current]')
-    if (!active) return
-    const offset = active.getBoundingClientRect().left - nav.getBoundingClientRect().left
-    nav.scrollBy({ left: offset - (nav.clientWidth - active.offsetWidth) / 2, behavior: 'smooth' })
-  }, [current])
+  const [open, setOpen] = useState(false)
+  const close = useCallback(() => setOpen(false), [])
+  // a barra some no topo da página: o menu aberto vai junto
+  const menuOpen = open && visible
 
   useEffect(() => {
     const update = () => {
@@ -49,11 +44,12 @@ export default function StickyNav() {
       <a href="#top" className={styles.logo} aria-label={`${profile.name}, início`}>
         <Logo name={profile.name} role="Desenvolvedor Fullstack" />
       </a>
-      <nav ref={scroller} className={styles.scroller} aria-label="Seções (menu fixo)">
-        <ul className={styles.links}>
+      <MenuButton open={menuOpen} onToggle={() => setOpen(!menuOpen)} onClose={close} controls="sticky-menu" />
+      <nav className={styles.scroller} data-open={menuOpen ? '' : undefined} aria-label="Seções (menu fixo)">
+        <ul id="sticky-menu" className={styles.links}>
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className={styles.link} aria-current={current === link.href ? 'true' : undefined}>
+              <a href={link.href} className={styles.link} onClick={close} aria-current={current === link.href ? 'true' : undefined}>
                 {link.label}
               </a>
             </li>

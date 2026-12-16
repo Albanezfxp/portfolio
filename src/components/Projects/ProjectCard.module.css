@@ -56,7 +56,15 @@
   opacity: 1;
 }
 
-/* no celular a mídia ganha o formato da gravação mobile (390×488) */
+/* no celular a capa aparece inteira, na proporção original (1600×1000) */
+@media (max-width: 767px) {
+  .media {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* tocando no celular, a mídia ganha o formato da gravação mobile (390×488) */
 .media[data-tall] {
   height: auto;
   aspect-ratio: 390 / 488;
@@ -79,7 +87,7 @@
   cursor: pointer;
 }
 
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
+@media ((hover: none) or (max-width: 767px)) and (prefers-reduced-motion: no-preference) {
   .playButton {
     display: block;
   }

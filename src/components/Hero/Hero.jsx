@@ -127,9 +127,14 @@ export default function Hero() {
           </svg>
         </a>
         <div className={styles.stats}>
-          {heroStats.map((stat) => (
-            <span key={stat}>{stat}</span>
-          ))}
+          {heroStats.map((stat) => {
+            const [, value, label] = stat.match(/^(\S+)\s+(.*)$/)
+            return (
+              <span key={stat} className={styles.stat}>
+                <span className={styles.statValue}>{value}</span> <span className={styles.statLabel}>{label}</span>
+              </span>
+            )
+          })}
         </div>
       </div>
 

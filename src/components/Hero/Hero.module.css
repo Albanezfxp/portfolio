@@ -351,17 +351,60 @@
     margin-top: 28px;
     padding-top: 20px;
     border-top: 1px solid rgb(255 255 255 / 0.22);
-    gap: 16px;
+    gap: 12px;
   }
 
+  /* ícone discreto, no fim da linha */
   .arrow {
-    width: 52px;
-    height: 52px;
-    background: rgb(255 255 255 / 0.1);
+    order: 2;
+    width: 40px;
+    height: 40px;
+    border-color: rgb(255 255 255 / 0.35);
+    background: none;
   }
 
+  .arrow svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* três números em colunas */
   .stats {
-    line-height: 1.7;
+    flex: 1;
+    flex-direction: row;
+    gap: 0;
+    line-height: 1.2;
+  }
+
+  .stat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding-inline: 10px;
+    border-left: 1px solid rgb(255 255 255 / 0.22);
+  }
+
+  .stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .statValue {
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .statLabel {
+    color: #d6e4ef;
+    font-size: 8.5px;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    text-transform: uppercase;
   }
 
   .bottomRight {
